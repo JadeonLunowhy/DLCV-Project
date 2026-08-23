@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local configuration
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Model caches and checkpoints
+.cache/
+huggingface/
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+
+# Generated outputs (keep the directory itself)
+outputs/*
+!outputs/.gitkeep
+
+# Local reference images (keep the directory itself)
+inputs/*
+!inputs/.gitkeep
