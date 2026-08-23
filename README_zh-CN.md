@@ -103,14 +103,6 @@ python run.py \
 | `--model-path` | `stabilityai/sdxl-turbo` | 模型 ID 或本地 Diffusers 目录 |
 | `--local-files-only` | 关闭 | 禁止下载模型 |
 
-## 测试
-
-以下测试只检查预处理与相位融合核心，不下载模型：
-
-```bash
-python -m unittest discover -s tests -v
-```
-
 ## 引用
 
 请引用配套论文。论文元数据确定后，将补充 BibTeX 和 `CITATION.cff`。

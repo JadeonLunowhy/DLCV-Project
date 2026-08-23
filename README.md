@@ -103,21 +103,12 @@ The optional `HF_HOME` environment variable controls the Hugging Face cache loca
 .
 ├── inputs/                  # reference images
 ├── outputs/                 # generated files; ignored by Git
-├── tests/test_core.py       # lightweight numerical tests
 ├── utils/image_preprocess.py
 ├── utils/midblocksspf.py
 ├── utils/model_utils.py
 ├── utils/sspf.py
 ├── requirements.txt
 └── run.py
-```
-
-## Tests
-
-The core preprocessing and phase-fusion tests do not download model weights:
-
-```bash
-python -m unittest discover -s tests -v
 ```
 
 ## Citation
