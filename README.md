@@ -77,34 +77,6 @@ python run.py \
 
 The optional `HF_HOME` environment variable controls the Hugging Face cache location. On AutoDL systems, the code also recognizes `/root/autodl-tmp/huggingface` when that directory exists and `HF_HOME` is not already set.
 
-## Key options
-
-| Option | Default | Meaning |
-|---|---:|---|
-| `--radius` | `0.24` | Center cutoff radius `R` |
-| `--transition-width` | `0.02` | Soft transition width `delta_R` |
-| `--gamma` | `1.0` | Radial decay exponent |
-| `--phase-alpha` | `1.0` | Initial-latent phase-fusion strength |
-| `--midblock-alpha` | `1.0` | Mid-block phase-injection strength |
-| `--disable-midblock-injection` | off | Disable the mid-block hook |
-| `--model-path` | `stabilityai/sdxl-turbo` | Model ID or local Diffusers directory |
-| `--local-files-only` | off | Prevent model downloads |
-
-## Repository layout
-
-```text
-.
-├── assets/                  # README figures and generated examples
-├── inputs/                  # reference images
-├── outputs/                 # generated files; ignored by Git
-├── utils/image_preprocess.py
-├── utils/midblocksspf.py
-├── utils/model_utils.py
-├── utils/sspf.py
-├── requirements.txt
-└── run.py
-```
-
 ## Citation
 
 Please cite the accompanying paper. The BibTeX entry and `CITATION.cff` will be added after the paper metadata is finalized.
