@@ -4,11 +4,7 @@
 </div>
 
 <p align="center">
-  <img src="assets/results/snow_village.png" width="19%" alt="OneStepHidden result: snowy village" />
-  <img src="assets/results/golden_hills.png" width="19%" alt="OneStepHidden result: golden hills" />
-  <img src="assets/results/ocean_waves.png" width="19%" alt="OneStepHidden result: ocean waves" />
-  <img src="assets/results/tropical_islands.png" width="19%" alt="OneStepHidden result: tropical islands" />
-  <img src="assets/results/aurora.png" width="19%" alt="OneStepHidden result: aurora" />
+  <img src="assets/results_teaser.png" width="100%" alt="OneStepHidden results with prompts and reference image" />
 </p>
 
 <p align="center"><em>One reference structure, diverse scenes generated in a single denoising step.</em></p>
