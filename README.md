@@ -2,7 +2,7 @@
 
 Official implementation of **OneStepHidden**, a training-free, one-step text-to-image method that injects reference structure through soft radial phase fusion in the initial latent and the SDXL-Turbo UNet mid-block.
 
-> Paper link and citation will be added when available. A Chinese guide is available in [README_zh-CN.md](README_zh-CN.md).
+> Paper link and citation will be added when available.
 
 ## Method overview
 
