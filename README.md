@@ -1,34 +1,31 @@
-# OneStepHidden
+<div align="center">
+  <h1>OneStepHidden</h1>
+  <p><strong>Training-free, one-step hidden-image generation via soft spectral phase fusion</strong></p>
+</div>
 
-Official implementation of **OneStepHidden**, a training-free, one-step text-to-image method that injects reference structure through soft radial phase fusion in the initial latent and the SDXL-Turbo UNet mid-block.
+<p align="center">
+  <img src="assets/results/snow_village.png" width="19%" alt="OneStepHidden result: snowy village" />
+  <img src="assets/results/golden_hills.png" width="19%" alt="OneStepHidden result: golden hills" />
+  <img src="assets/results/ocean_waves.png" width="19%" alt="OneStepHidden result: ocean waves" />
+  <img src="assets/results/tropical_islands.png" width="19%" alt="OneStepHidden result: tropical islands" />
+  <img src="assets/results/aurora.png" width="19%" alt="OneStepHidden result: aurora" />
+</p>
+
+<p align="center"><em>One reference structure, diverse scenes generated in a single denoising step.</em></p>
+
+Official implementation of **OneStepHidden**, a plug-and-play method that embeds reference structure into text-guided generation with SDXL-Turbo.
 
 > Paper link and citation will be added when available.
 
-## Method overview
+## Method Overview
 
-The code keeps the magnitude of the current noise or feature spectrum and blends its phase with the phase obtained from a preprocessed reference image. It does not feed the reference image into the UNet, capture reference mid-block features, train a model, run an optimizer, or perform multi-step image-to-image sampling.
+<p align="center">
+  <img src="assets/method_overview.png" width="100%" alt="OneStepHidden method overview" />
+</p>
 
-For frequency radius
+OneStepHidden takes a reference image and a text prompt as input. The reference image is preprocessed and encoded into the latent space, where the proposed **Soft Spectral Phase Fusion (SSPF)** module transfers its structural phase information into random noise while retaining the noise magnitude. The fused latent is then passed to SDXL-Turbo for one-step text-guided generation.
 
-```text
-r_f = sqrt(fx^2 + fy^2),
-```
-
-the soft radial noise weight is
-
-```text
-R_in  = R - delta_R / 2
-R_out = R + delta_R / 2
-b_R   = clip((r_f - R_in) / (R_out - R_in), 0, 1) ** gamma.
-```
-
-With the default phase strength `alpha = 1`, the implementation blends phases as
-
-```text
-p_mix = (1 - b_R) * p_ref + b_R * p_noise.
-```
-
-Smaller `b_R` values retain more reference phase; larger values retain more noise/current-feature phase. The default method parameters are `R=0.24`, `delta_R=0.02`, `gamma=1.0`, `phase_alpha=1.0`, and `midblock_alpha=1.0`.
+To reinforce the hidden structure during denoising, SSPF is also applied to the UNet mid-block feature. The entire process is training-free and requires no model fine-tuning, optimization, reference-feature trajectory, or multi-step image-to-image sampling.
 
 ## Requirements
 
@@ -50,7 +47,7 @@ Place a reference image in `inputs/`, then run:
 
 ```bash
 python run.py \
-  --input-image inputs/16.jpg \
+  --input-image inputs/reference.jpg \
   --prompt "a grassy mountain landscape, blue sky, realistic"
 ```
 
@@ -60,7 +57,7 @@ Run `python run.py --help` for all available options. A typical parameterized ru
 
 ```bash
 python run.py \
-  --input-image inputs/16.jpg \
+  --input-image inputs/reference.jpg \
   --prompt "a grassy mountain landscape, blue sky, realistic" \
   --seed 42 \
   --radius 0.24 \
@@ -78,7 +75,7 @@ To avoid downloading weights, point to a local Diffusers model directory and dis
 python run.py \
   --model-path /path/to/sdxl-turbo/snapshot \
   --local-files-only \
-  --input-image inputs/16.jpg \
+  --input-image inputs/reference.jpg \
   --prompt "a grassy mountain landscape, blue sky, realistic"
 ```
 
@@ -101,6 +98,7 @@ The optional `HF_HOME` environment variable controls the Hugging Face cache loca
 
 ```text
 .
+├── assets/                  # README figures and generated examples
 ├── inputs/                  # reference images
 ├── outputs/                 # generated files; ignored by Git
 ├── utils/image_preprocess.py
