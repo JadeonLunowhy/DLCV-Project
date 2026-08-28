@@ -37,3 +37,4 @@ outputs/*
 # Local reference images (keep the directory itself)
 inputs/*
 !inputs/.gitkeep
+!inputs/reference.jpg
