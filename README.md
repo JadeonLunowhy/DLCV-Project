@@ -25,7 +25,7 @@ Official implementation of **OnePhase**, a training-free one-step method for emb
 
 OnePhase introduces reference structure within a single U-Net forward pass using **Soft Spectral Phase Fusion (SSPF)**, which blends low-frequency reference phase into the current representation while preserving its magnitude spectrum and high-frequency phase.
 
-SSPF is applied at two complementary spatial resolutions: **Latent Phase Initialization** establishes an early structural anchor before denoising, while **Mid-Block Phase Modulation** constrains the reference structure at the low-resolution U-Net bottleneck. The framework is training-free and requires only a single denoising step.
+SSPF is applied at two complementary spatial resolutions: **Latent Phase Initialization** establishes an early structural anchor before denoising, while **Mid-Block Phase Modulation** constrains the reference structure at the low-resolution U-Net mid-block. The framework is training-free and requires only a single denoising step.
 
 ## Requirements
 
