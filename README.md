@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>OneStepHidden</h1>
+  <h1>OnePhase: One-Step Hidden Image Generation via Spectral Phase Control</h1>
   <p><strong>Training-free, one-step hidden-image generation via soft spectral phase fusion</strong></p>
 </div>
 
