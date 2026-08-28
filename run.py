@@ -4,9 +4,9 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from utils.image_preprocess import preprocess_reference
-from utils.midblocksspf import register_midblock_phase_injection
-from utils.model_utils import (
+from OnePhase.image_preprocess import preprocess_reference
+from OnePhase.midblocksspf import register_midblock_phase_injection
+from OnePhase.model_utils import (
     configure_optional_model_cache,
     encode_reference_latents,
     generate_final_image,
@@ -16,7 +16,7 @@ from utils.model_utils import (
     resolve_dtype,
     set_seed,
 )
-from utils.sspf import soft_radial_phase_fusion, validate_soft_phase_params
+from OnePhase.sspf import soft_radial_phase_fusion, validate_soft_phase_params
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
