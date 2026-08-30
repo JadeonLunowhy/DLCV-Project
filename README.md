@@ -29,98 +29,25 @@ To reinforce the hidden structure during denoising, SSPF is also applied to the 
 
 ## Environment Setup
 
-The code requires Python 3.10 or later. The following configuration was used for the verified results in this repository:
+The code was tested with:
 
-- Linux
-- Python 3.10.20
-- NVIDIA Tesla V100-PCIE-32GB
-- NVIDIA driver 535.154.05
-- PyTorch 2.7.1 with CUDA 11.8
-- Diffusers 0.38.0
-- Transformers 5.11.0
-
-The default configuration uses CUDA and FP16. Therefore, an NVIDIA CUDA GPU is required unless `device` and `dtype` are changed in `run.py`. At the default resolution of 1024 × 1024, the verified run reserved approximately 13.1 GiB of GPU memory. This is a measured value rather than a guaranteed minimum; additional memory headroom is recommended.
-
-Create and activate the Conda environment:
+- OS: Ubuntu Linux
+- Python: 3.10.20
+- CUDA: 11.8
+- PyTorch: 2.7.1
+- Diffusers: 0.38.0
+- GPU: NVIDIA Tesla V100-PCIE-32GB (32 GB VRAM)
 
 ```bash
-conda create -n onestephidden python=3.10.20 -y
-conda activate onestephidden
-```
+conda create -n onephase python=3.10.20 -y
+conda activate onephase
 
-Install the CUDA 11.8 build of PyTorch. This version combination follows the [official PyTorch installation table](https://pytorch.org/get-started/previous-versions/):
-
-```bash
-python -m pip install \
-  torch==2.7.1 \
-  torchvision==0.22.1 \
-  torchaudio==2.7.1 \
+# Install the tested CUDA-enabled PyTorch build
+pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 \
   --index-url https://download.pytorch.org/whl/cu118
-```
 
-Install the remaining dependencies:
-
-```bash
-python -m pip install \
-  diffusers==0.38.0 \
-  transformers==5.11.0 \
-  accelerate==1.13.0 \
-  huggingface_hub==1.18.0 \
-  safetensors==0.8.0 \
-  numpy==2.2.6 \
-  Pillow==12.2.0
-```
-
-Optional acceleration packages such as `xformers` and `flash-attn` are not required.
-
-### SDXL-Turbo Weights
-
-This version uses [`stabilityai/sdxl-turbo`](https://huggingface.co/stabilityai/sdxl-turbo) at the following fixed revision:
-
-```text
-71153311d3dbb46851df1931d3ca6e939de83304
-```
-
-The released configuration is offline-only: `allow_download=False` and Diffusers is called with `local_files_only=True`. Therefore, the code does **not** download the model automatically on its first run.
-
-Install the Hugging Face CLI with the dependencies above, then download only the Diffusers FP16 files used by this project:
-
-```bash
-mkdir -p models/sdxl-turbo
-
-hf download stabilityai/sdxl-turbo \
-  --revision 71153311d3dbb46851df1931d3ca6e939de83304 \
-  --local-dir models/sdxl-turbo \
-  --include model_index.json \
-  --include 'scheduler/*' \
-  --include 'text_encoder/config.json' \
-  --include 'text_encoder/model.fp16.safetensors' \
-  --include 'text_encoder_2/config.json' \
-  --include 'text_encoder_2/model.fp16.safetensors' \
-  --include 'tokenizer/*' \
-  --include 'tokenizer_2/*' \
-  --include 'unet/config.json' \
-  --include 'unet/diffusion_pytorch_model.fp16.safetensors' \
-  --include 'vae/config.json' \
-  --include 'vae/diffusion_pytorch_model.fp16.safetensors'
-```
-
-These selected model files occupy approximately 6.5 GB. Review and comply with the license published on the SDXL-Turbo model page.
-
-Then update the following entries in `run.py`:
-
-```python
-"model_path": str(PROJECT_DIR / "models" / "sdxl-turbo"),
-"allow_download": False,
-```
-
-Finally, verify the installation:
-
-```bash
-python -m pip check
-
-python -c "import torch; assert torch.cuda.is_available(); print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0))"
-```
+# Install the remaining dependencies
+pip install -r requirements.txt
 
 ## Quick start
 
